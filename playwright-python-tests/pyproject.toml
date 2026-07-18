@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playwright-python-tests"
+version = "0.1.0"
+description = "Browser tests with step-level failure screenshots and HTML reports"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.58,<2",
+    "pytest>=9,<10",
+    "pytest-html>=4.2,<5",
+    "pytest-metadata>=3.1,<4",
+    "pytest-playwright>=0.7.2,<1",
+]
+
+[tool.setuptools]
+packages = []
+py-modules = []
+
+[tool.pytest.ini_options]
+addopts = "--html=reports/report.html --self-contained-html"
+testpaths = ["tests"]
+generate_report_on_test = true
+render_collapsed = "passed"
